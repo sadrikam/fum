@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лента ФУМ - Продажа и поставки</title>
+    <style>
+        /* Базовые стили */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding-top: 60px; /* Отступ под фиксированное меню */
+        }
+
+        /* Фиксированная навигация */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 20px;
+            color: #0056b3;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        .nav-menu li {
+            margin-left: 20px;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-menu a:hover {
+            color: #0056b3;
+        }
+
+        /* Гамбургер меню */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+        }
+        .hamburger span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: #333;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* Секции лендинга */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 60vh;
+        }
+        section:nth-child(even) {
+            background-color: #f9f9f9;
+            max-width: 100%;
+            padding-left: calc((100% - 1200px)/2 + 20px);
+            padding-right: calc((100% - 1200px)/2 + 20px);
+        }
+        h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #0056b3;
+        }
+
+        /* Специфический контент для Главной */
+        #home {
+            text-align: center;
+            padding: 120px 20px;
+            background: linear-gradient(rgba(0,86,179,0.1), rgba(255,255,255,1));
+            max-width: 100%;
+        }
+        #home h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        /* Футер */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* Адаптивность под мобильные (менее 800px) */
+        @media (max-width: 800px) {
+            body {
+                padding-top: 50px;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 54px;
+                flex-direction: column;
+                background-color: #ffffff;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 4px 5px rgba(0,0,0,0.1);
+            }
+            .nav-menu.active {
+                left: 0;
+            }
+            .nav-menu li {
+                margin: 15px 0;
+            }
+            /* Анимация гамбургера в крестик */
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигационная панель -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">ФУМ-Маркет</div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#fum-tape">Лента ФУМ</a></li>
+                <li><a href="#advantages">Преимущества</a></li>
+                <li><a href="#prices">Цены</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Секции сайта -->
+    <section id="home">
+        <h1>Высококачественная лента ФУМ</h1>
+        <p>Надежная герметизация резьбовых соединений для любых инженерных систем.</p>
+    </section>
+
+    <section id="fum-tape">
+        <h2>Лента ФУМ</h2>
+        <p>Фторопластовый уплотнительный материал (ФУМ) представляет собой современный герметик. Используется для уплотнения фланцевых и резьбовых соединений в трубопроводах различного назначения.</p>
+    </section>
+
+    <section id="advantages">
+        <h2>Преимущества</h2>
+        <p>Основные плюсы использования нашей продукции:</p>
+        <ul>
+            <li>Высокая термостойкость и химическая стойкость.</li>
+            <li>Простота монтажа и демонтажа соединений.</li>
+            <li>Долговечность — не подвержена гниению и коррозии.</li>
+        </ul>
+    </section>
+
+    <section id="prices">
+        <h2>Цены</h2>
+        <p>Мы предлагаем выгодные условия для оптовых и розничных покупателей. Оставьте заявку, чтобы получить актуальный прайс-лист.</p>
+    </section>
+
+    <section id="contacts">
+        <h2>Контакты</h2>
+        <p>Телефон: +7 (000) 000-00-00</p>
+        <p>Email: info@fumprom.ru</p>
+        <p>Адрес: г. Москва, ул. Промышленная, д. 10</p>
+    </section>
+
+    <!-- Подвал страницы -->
+    <footer>
+        <p>&copy; 2026 Лента ФУМ. Все права защищены. Copyright.</p>
+    </footer>
+
+    <!-- Скрипт для работы мобильного меню -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        const navLinks = document.querySelectorAll('.nav-menu a');
+
+        // Открытие/закрытие меню по клику на гамбургер
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Закрытие меню при клике на любой пункт навигации
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
