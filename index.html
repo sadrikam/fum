@@ -1,240 +1,311 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Лента ФУМ - Продажа и поставки</title>
-    <style>
-        /* Базовые стили */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            padding-top: 60px; /* Отступ под фиксированное меню */
-        }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ФУМ‑лента оптом — ООО "Спецзапчасти"</title>
+    <!-- Подключение внешнего CSS -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
 
-        /* Фиксированная навигация */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background-color: #ffffff;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            z-index: 1000;
-        }
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 20px;
-        }
-        .logo {
-            font-weight: bold;
-            font-size: 20px;
-            color: #0056b3;
-        }
-        .nav-menu {
-            display: flex;
-            list-style: none;
-        }
-        .nav-menu li {
-            margin-left: 20px;
-        }
-        .nav-menu a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        .nav-menu a:hover {
-            color: #0056b3;
-        }
+    <!-- Шапка с фиксированным меню -->
+    <header>
+      <div class="container header-inner">
+        <!-- Логотип -->
+        <div class="logo">ООО "Спецзапчасти"<span>Поставщик ФУМ-ленты</span></div>
 
-        /* Гамбургер меню */
-        .hamburger {
-            display: none;
-            cursor: pointer;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 30px;
-            height: 21px;
-        }
-        .hamburger span {
-            display: block;
-            height: 3px;
-            width: 100%;
-            background-color: #333;
-            border-radius: 3px;
-            transition: all 0.3s ease;
-        }
+        <!-- Десктопное меню (скрывается на мобильном) -->
+        <nav class="desktop-nav">
+          <a href="#samples" class="nav-link">Каталог</a>
+          <a href="#about" class="nav-link">О материале</a>
+          <a href="#benefits" class="nav-link">Преимущества</a>
+          <a href="#wholesale" class="nav-link">Для оптовиков</a>
+          <a href="#requestForm" class="nav-link">Контакты</a>
+        </nav>
 
-        /* Секции лендинга */
-        section {
-            padding: 80px 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-            min-height: 60vh;
-        }
-        section:nth-child(even) {
-            background-color: #f9f9f9;
-            max-width: 100%;
-            padding-left: calc((100% - 1200px)/2 + 20px);
-            padding-right: calc((100% - 1200px)/2 + 20px);
-        }
-        h2 {
-            font-size: 32px;
-            margin-bottom: 20px;
-            color: #0056b3;
-        }
-
-        /* Специфический контент для Главной */
-        #home {
-            text-align: center;
-            padding: 120px 20px;
-            background: linear-gradient(rgba(0,86,179,0.1), rgba(255,255,255,1));
-            max-width: 100%;
-        }
-        #home h1 {
-            font-size: 42px;
-            margin-bottom: 15px;
-        }
-
-        /* Футер */
-        footer {
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-            padding: 20px;
-            font-size: 14px;
-        }
-
-        /* Адаптивность под мобильные (менее 800px) */
-        @media (max-width: 800px) {
-            body {
-                padding-top: 50px;
-            }
-            .hamburger {
-                display: flex;
-            }
-            .nav-menu {
-                position: fixed;
-                left: -100%;
-                top: 54px;
-                flex-direction: column;
-                background-color: #ffffff;
-                width: 100%;
-                text-align: center;
-                transition: 0.3s;
-                box-shadow: 0 4px 5px rgba(0,0,0,0.1);
-            }
-            .nav-menu.active {
-                left: 0;
-            }
-            .nav-menu li {
-                margin: 15px 0;
-            }
-            /* Анимация гамбургера в крестик */
-            .hamburger.active span:nth-child(1) {
-                transform: translateY(9px) rotate(45deg);
-            }
-            .hamburger.active span:nth-child(2) {
-                opacity: 0;
-            }
-            .hamburger.active span:nth-child(3) {
-                transform: translateY(-9px) rotate(-45deg);
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- Навигационная панель -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">ФУМ-Маркет</div>
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#home">Главная</a></li>
-                <li><a href="#fum-tape">Лента ФУМ</a></li>
-                <li><a href="#advantages">Преимущества</a></li>
-                <li><a href="#prices">Цены</a></li>
-                <li><a href="#contacts">Контакты</a></li>
-            </ul>
+        <!-- Контакты и кнопка действия -->
+        <div class="header-contacts">
+          <a href="tel:+79174417006" style="text-decoration: none; color: inherit; font-weight: 600;">📞 +7 917 44 17 006</a>
+          <a href="#requestForm" class="btn-header">Запросить прайс</a>
         </div>
-    </nav>
 
-    <!-- Секции сайта -->
-    <section id="home">
-        <h1>Высококачественная лента ФУМ</h1>
-        <p>Надежная герметизация резьбовых соединений для любых инженерных систем.</p>
-    </section>
+        <!-- Кнопка сэндвич-меню (видна только на мобильном) -->
+        <button class="hamburger-btn" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </header>
 
-    <section id="fum-tape">
-        <h2>Лента ФУМ</h2>
-        <p>Фторопластовый уплотнительный материал (ФУМ) представляет собой современный герметик. Используется для уплотнения фланцевых и резьбовых соединений в трубопроводах различного назначения.</p>
-    </section>
-
-    <section id="advantages">
-        <h2>Преимущества</h2>
-        <p>Основные плюсы использования нашей продукции:</p>
+    <!-- Мобильное меню (скрыто по умолчанию) -->
+    <div class="mobile-menu-overlay" id="mobileMenu">
+      <div class="mobile-menu-content">
+        <span class="close-menu-btn" onclick="toggleMobileMenu()">✕</span>
         <ul>
-            <li>Высокая термостойкость и химическая стойкость.</li>
-            <li>Простота монтажа и демонтажа соединений.</li>
-            <li>Долговечность — не подвержена гниению и коррозии.</li>
+          <li><a href="#about" onclick="toggleMobileMenu()">О материале</a></li>
+          <li><a href="#samples" onclick="toggleMobileMenu()">Каталог</a></li>
+          <li><a href="#benefits" onclick="toggleMobileMenu()">Преимущества</a></li>
+          <li><a href="#wholesale" onclick="toggleMobileMenu()">Для оптовиков</a></li>
+          <li><a href="#requestForm" onclick="toggleMobileMenu()">Контакты</a></li>
         </ul>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>ФУМ‑лента оптом: стабильные поставки,<br>выгодные цены, образцы бесплатно</h1>
+        <p>Поставляем ФУМ‑ленту для строительных и монтажных компаний. Отгрузка от 1 коробки, скидки от объёма, доставка по РФ.</p>
+        <a href="#requestForm" class="btn">Запросить прайс и образцы</a>
+      </div>
     </section>
 
-    <section id="prices">
-        <h2>Цены</h2>
-        <p>Мы предлагаем выгодные условия для оптовых и розничных покупателей. Оставьте заявку, чтобы получить актуальный прайс-лист.</p>
+    <!-- 3 Samples -->
+    <section id="samples">
+      <div class="container">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">Наши ходовые позиции</h2>
+        <div class="samples-grid">
+          
+          <!-- Образец 1: Бюджетная индивидуальная упаковка -->
+          <div class="sample-card">
+            <span class="sample-badge badge-standard">Эконом-вариант</span>
+            <div class="sample-name" style="font-size: 1.1rem; margin-bottom: 10px;">Лента ФУМ 0,1 мм / 15 мм / 5 м</div>
+            <div class="sample-specs" style="color: #555; margin-bottom: 15px;">
+              <strong>Упаковка:</strong> Индивидуальная<br>
+              <strong>Фасовка:</strong> 20 упаковок по 25 шт. (всего 500 шт. в коробке)
+            </div>
+            <div class="sample-desc" style="margin-bottom: 20px; font-size: 0.95rem;">
+              Оптимальное решение для крупных монтажных работ, где важна низкая цена за единицу и удобство хранения на складе.
+            </div>
+            <div style="border-top: 1px solid #eee; padding-top: 15px; margin-top: 15px;">
+              <div style="font-size: 1.2rem; font-weight: bold; color: #222;">63.00 ₽</div>
+              <div style="font-size: 0.85rem; color: #777; margin-bottom: 10px;">Цена с НДС за шт.</div>
+              <div style="font-size: 0.85rem; color: #ff9800; font-weight: bold;">Мин. партия: от 500 шт.</div>
+            </div>
+            <button class="btn" style="width:100%">Запросить прайс</button>
+          </div>
+
+          <!-- Образец 2: Длинная лента, желтая этикетка -->
+          <div class="sample-card">
+            <span class="sample-badge badge-gas">Профессиональная серия</span>
+            <div class="sample-name" style="font-size: 1.1rem; margin-bottom: 10px;">Лента ФУМ 0,1 мм / 15 мм / 40 м</div>
+            <div class="sample-specs" style="color: #555; margin-bottom: 15px;">
+              <strong>Упаковка:</strong> Блистер (желтая этикетка)<br>
+              <strong>Фасовка:</strong> 125 шт. в коробке
+            </div>
+            <div class="sample-desc" style="margin-bottom: 20px; font-size: 0.95rem;">
+              Удлиненный метраж (40 м) позволяет выполнить больше соединений без замены рулона. Надежная блистерная упаковка защищает товар при транспортировке.
+            </div>
+            <div style="border-top: 1px solid #eee; padding-top: 15px; margin-top: 15px;">
+              <div style="font-size: 1.2rem; font-weight: bold; color: #222;">356.00 ₽</div>
+              <div style="font-size: 0.85rem; color: #777; margin-bottom: 10px;">Цена с НДС за шт.</div>
+              <div style="font-size: 0.85rem; color: #ff9800; font-weight: bold;">Мин. партия: от 125 шт.</div>
+            </div>
+            <button class="btn" style="width:100%">Запросить прайс</button>
+          </div>
+
+          <!-- Образец 3: Узкая лента, синяя этикетка -->
+          <div class="sample-card">
+            <span class="sample-badge badge-wide">Узкий профиль</span>
+            <div class="sample-name" style="font-size: 1.1rem; margin-bottom: 10px;">Лента ФУМ 0,1 мм / 10 мм / 40 м</div>
+            <div class="sample-specs" style="color: #555; margin-bottom: 15px;">
+              <strong>Упаковка:</strong> Блистер (синяя этикетка)<br>
+              <strong>Фасовка:</strong> 125 шт. в коробке
+            </div>
+            <div class="sample-desc" style="margin-bottom: 20px; font-size: 0.95rem;">
+              Идеальна для мелких резьбовых соединений и фитингов малого диаметра. Сохраняет длину намотки 40 м при уменьшенной ширине.
+            </div>
+            <div style="border-top: 1px solid #eee; padding-top: 15px; margin-top: 15px;">
+              <div style="font-size: 1.2rem; font-weight: bold; color: #222;">228.00 ₽</div>
+              <div style="font-size: 0.85rem; color: #777; margin-bottom: 10px;">Цена с НДС за шт.</div>
+              <div style="font-size: 0.85rem; color: #ff9800; font-weight: bold;">Мин. партия: от 125 шт.</div>
+            </div>
+            <button class="btn" style="width:100%">Запросить прайс</button>
+          </div>
+
+        </div>
+      </div>
     </section>
 
-    <section id="contacts">
-        <h2>Контакты</h2>
-        <p>Телефон: +7 (000) 000-00-00</p>
-        <p>Email: info@fumprom.ru</p>
-        <p>Адрес: г. Москва, ул. Промышленная, д. 10</p>
+
+    <!-- НОВЫЙ БЛОК: О материале -->
+    <section id="about" class="info-section">
+      <div class="container info-container">
+        <div class="info-image-wrapper">
+          <img src="FUM-1-prom.-kat._8.jpg" alt="Рулон ФУМ-ленты" />
+        </div>
+        <div class="info-text">
+          <h2>Что такое лента ФУМ?</h2>
+          <p>Для тех, кто не знаком с данным видом уплотнительного материала, постараемся вкратце рассказать.</p>
+          <p>Лента ФУМ (фторопластовый уплотнительный материал) представляет собой неспечённую фторопластовую пленку, изготовленную путем раскатки жгута. Изготавливается по ТУ 6-05-1388-86. Материалом для изготовления является фторопласт 4Д, уникальный материал (применяется и в сердечно-сосудистой хирургии в качестве одного из материалов при производстве сердечных клапанов), обладающий стойкостью ко всем кислотам, растворителям, нефтепродуктам, щелочам (кроме щелочных металлов).</p>
+          <p>Фторопласт имеет широкий диапазон рабочих температур, стоек к водяному пару, климатическим и бактериальным воздействиям. Также он обладает отличными электроизоляционными, антифрикционными и антиадгезионными свойствами. Благодаря этим качествам лента ФУМ обеспечивает герметичность резьбовых соединений, работающих при давлении до 9,8 МПа. Лента не токсична и маслобензостойка. Лента ФУМ является антикоррозийным самосмазывающимся химически инертным уплотнительным материалом.</p>
+          
+          <p><strong>Температура эксплуатации ленты ФУМ: от –60°С до +200°С.</strong></p>
+
+          <p>Для обозначения разновидностей ленты ФУМ используется термин «марка»:</p>
+          <ul>
+            <li><strong>ФУМ М1</strong> — лента этого вида снабжена смазкой в виде вазелинового медицинского масла и предназначена для использования в общепромышленных средах для уплотнения резьбовых соединений технологических трубопроводов (в т.ч. в трубопроводах горячего и холодного питьевого водоснабжения), для уплотнения резьбовых соединений в оборудовании пищевой, фармацевтической, химической, строительной и др. отраслей промышленности.</li>
+            <li><strong>ФУМ М2</strong> — изготавливается без использования смазочного материала и применяется в качестве уплотнителя в трубопроводах, предназначенных для работы с средами, содержащих сильные окислители (кислород).</li>
+            <li><strong>ФУМ М3</strong> — представляет собой остающиеся при производстве краевые части двух первых видов ленты. Применяется в областях, аналогичных первым двум сортам.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- Конец нового блока -->
+
+    <!-- НОВЫЙ БЛОК: Преимущества ленты ФУМ -->
+    <section id="benefits" class="benefits-section">
+      <div class="container benefits-container">
+        
+        <!-- Колонка 1: Ключевые преимущества -->
+        <div class="benefits-col">
+          <h2>Преимущества ленты ФУМ</h2>
+          <ul class="benefits-list">
+            <li>Толщина не менее 0,1 мм. Лента растягивается почти в 2 раза (относительное удлинение не менее 80%), что позволяет добиться оптимальной толщины для лучшего уплотнения.</li>
+            <li>Долговечность соединений. Резьбовые соединения не закипают и позволяют произвести демонтаж спустя 14 лет (подтверждено личным опытом), не требуя обслуживания весь срок эксплуатации при грамотном монтаже.</li>
+            <li>Длительный срок годности самой ленты — не менее 13 лет.</li>
+            <li>Возможность юстировки. При неудачном монтаже можно дотянуть соединение для прекращения утечки без полной разборки.</li>
+            <li>Простота демонтажа и повторного монтажа. Не требуется механическая очистка резьбы (в отличие от льна или герметиков). Достаточно размотать старую ленту и намотать новую.</li>
+          </ul>
+        </div>
+
+        <!-- Колонка 2: Инструкция и расход -->
+        <div class="benefits-col">
+          <div class="usage-guide">
+            <h3>Как правильно использовать ленту ФУМ?</h3>
+            <p>Ленту необходимо наматывать с небольшим усилием (растяжением) по ходу резьбы (обычно по часовой стрелке). Перед монтажом старых соединений обязательно очистите резьбу от грязи и остатков старого уплотнителя.</p>
+            <p>При накручивании соединительных элементов лента проникает в борозды резьбы, заполняя все пространство и плотно запаковывая щели.</p>
+          </div>
+
+          <div class="consumption-note">
+            <strong>Расход ленты (на основе практического опыта):</strong>
+            <ul style="margin-bottom: 0; padding-left: 20px;">
+              <li>Резьба 20 мм (1/2"): ~25–32 см на 4–5 слоев. Рулон 5 м хватит на ≥15 соединений.</li>
+              <li>Резьба 25 мм (3/4"): ~32–39 см. Рулон 5 м хватит на ~12 соединений.</li>
+            </ul>
+            <p><em>Данные основаны на личном опыте монтажа сантехники и радиаторов отопления.</em></p>
+            
+            <p><strong>Важные ограничения:</strong></p>
+            <ul style="margin-bottom: 0; padding-left: 20px;">
+              <li>Для резьбы >50 мм применение ленты нерентабельно — лучше использовать жгут ФУМ.</li>
+              <li>Не рекомендуется использовать ленту в соединениях, подверженных вибрационным нагрузкам.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- Конец блока преимуществ -->
+
+    <!-- Advantages -->
+    <section id="wholesale" style="background: #fff;">
+      <div class="container">
+        <h2 class="section-title">Преимущества для оптовых клиентов</h2>
+        <div class="adv-grid">
+          <div class="adv-item">
+            <div class="adv-icon">📦</div>
+            <h3>Отгрузка от 1 коробки</h3>
+            <p>Удобно для небольших партий и пополнения склада.</p>
+          </div>
+          <div class="adv-item">
+            <div class="adv-icon">💰</div>
+            <h3>Скидки от объёма</h3>
+            <p>От 50 000 ₽ — 5%, от 100 000 ₽ — 10%, от 300 000 ₽ — 15%.</p>
+          </div>
+          <div class="adv-item">
+            <div class="adv-icon">✅</div>
+            <h3>Стабильное качество</h3>
+            <p>Каждая партия проходит контроль толщины и прочности. Сертификаты по запросу.</p>
+          </div>
+          <div class="adv-item">
+            <div class="adv-icon">⚡</div>
+            <h3>Быстрая обработка</h3>
+            <p>Подтверждение в течение 1 рабочего дня, отгрузка со склада на следующий день.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Подвал страницы -->
+    <!-- Request Form -->
+    <section id="requestForm">
+      <div class="container">
+        <h2 class="section-title">Оставьте заявку — пришлём прайс и образцы</h2>
+        <form class="request-form" action="/send" method="POST">
+          <div class="form-row">
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" name="name" placeholder="Иван Иванов" required />
+          </div>
+          <div class="form-row">
+            <label for="company">Компания</label>
+            <input type="text" id="company" name="company" placeholder="ООО «СтройМонтаж»" />
+          </div>
+          <div class="form-row">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required />
+          </div>
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="info@company.ru" />
+          </div>
+          <div class="form-row">
+            <label for="interest">Что интересует</label>
+            <select id="interest" name="interest">
+              <option value="прайс">Прайс-лист</option>
+              <option value="образцы">Образцы продукции</option>
+              <option value="консультация">Консультация по подбору</option>
+              <option value="опт">Крупный опт / договор</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-large">Отправить заявку</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Подвал с полными реквизитами -->
     <footer>
-        <p>&copy; 2026 Лента ФУМ. Все права защищены. Copyright.</p>
+      <div class="container footer-inner">
+        <div class="footer-col">
+          <h4>ООО "Спецзапчасти"</h4>
+          <p>Поставщик ФУМ‑ленты для профессионального монтажа.<br>Работаем по всей России.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <p><a href="tel:+79174417006" style="text-decoration: none; color: inherit;">📞 +7 917 44 17 006</a></p>
+          <p>✉️ Email: lentafum@yandex.ru</p>
+          <p>📍 Адрес: 450078, РФ, Республика Башкортостан, г. Уфа, ул. Владивостокская, д. 10, кв. 122</p>
+        </div>
+        <div class="footer-col">
+          <h4>Реквизиты</h4>
+          <p>ОГРН: 1030204644205</p>
+          <p>ИНН/КПП: 0278097771 / 027801001</p>
+          <p>Р/сч: 40702810806000013508</p>
+          <p>Банк: Башкирское отделение №8598 ПАО Сбербанк России г. Уфа</p>
+          <p>К/сч: 30101810300000000601</p>
+          <p>БИК: 048073601</p>
+        </div>
+        <div class="footer-col">
+          <h4>Документы</h4>
+          <ul class="footer-links">
+            <li><a href="#">Сертификаты</a></li>
+            <li><a href="#">Условия поставки</a></li>
+            <li><a href="#">Политика конфиденциальности</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container copyright">
+        &copy; 2026 ООО "Спецзапчасти". Все права защищены.
+      </div>
     </footer>
 
-    <!-- Скрипт для работы мобильного меню -->
+    <!-- Скрипт для мобильного меню -->
     <script>
-        const hamburger = document.getElementById('hamburger');
-        const navMenu = document.getElementById('nav-menu');
-        const navLinks = document.querySelectorAll('.nav-menu a');
-
-        // Открытие/закрытие меню по клику на гамбургер
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
-
-        // Закрытие меню при клике на любой пункт навигации
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
-        });
+      function toggleMobileMenu() {
+        const menu = document.getElementById('mobileMenu');
+        if (menu.style.display === 'flex') {
+          menu.style.display = 'none';
+        } else {
+          menu.style.display = 'flex';
+        }
+      }
     </script>
-</body>
+    
+  </body>
 </html>
